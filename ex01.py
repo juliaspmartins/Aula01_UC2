@@ -3,15 +3,19 @@ import pandas as pd
 idades_lista = [25, 30, 22, 28]
 
 idades_series = pd.Series([25, 30, 22, 28])
+
 print(f"Lista:\n{idades_lista}\n")
 print(f"Series:\n{idades_series}\n")
 
+<<<<<<< HEAD
 
 idades_series = pd.Series([25, 30, 22, 28])
 
 print(f"Lista:\n{idades_lista}\n")
 print(f"Series:\n{idades_series}\n")
 
+=======
+>>>>>>> a9e097b5dbf38c88338b5208bd8a565c724b3e28
 notas = pd.Series([9.5, 8.0, 7.5, 9.0], index=['João','Maria','Pedro','Ana'])
 
 print(notas['Maria'])      # Acessando a nota da Maria pelo rótulo
