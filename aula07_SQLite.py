@@ -17,7 +17,7 @@ JOIN pedidos p ON c.id_cliente = p.id_cliente
 df_resultado  =pd.read_sql_query(query, conexao)
 print(df_resultado.head())
 
-#Clientes vem do Banco SQLITE,pedidos vem do relatório CSV
+# Clientes vem do Banco SQLITE, pedidos vem do relatório CSV
 df_clientes = pd.read_sql_query('SELECT * FROM clientes', conexao)
 df_pedidos = pd.read_csv('vendas_pedidos.csv')
 
@@ -25,3 +25,17 @@ df_pedidos = pd.read_csv('vendas_pedidos.csv')
 df_unido = pd.merge(df_clientes, df_pedidos, on = 'id_cliente', how='inner')
 print("\n Relatório com merge:")
 print(df_unido[['nome', 'data_pedido','valor_total']].head())
+
+#Jeito mais fácil - Bônus
+query_3_tabelas = query = '''
+SELECT c.nome AS cliente, pr.nome AS produto, p.valor_total
+FROM pedidos p
+JOIN clientes c ON p.id_cliente = c.id_cliente
+JOIN produtos pr ON p.id_produto = pr.id_produto
+LIMIT 5;
+'''
+
+df_3_tabelas = pd.read_sql_query(query_3_tabelas, conexao)
+print("\nRelatório 3")
+print(df_3_tabelas)
+
